@@ -1,0 +1,142 @@
+
+
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>توقع نتيجة المباراة</title>
+
+<style>
+
+  body { font-family:sans-serif; background:#f5f5f5; padding:20px; text-align:center; }
+
+  .container { background:#fff; padding:20px; border-radius:12px; max-width:400px; margin:auto; box-shadow:0 0 10px #ccc; }
+
+  input { width:150px; text-align:center; margin:5px; }
+
+  .btn { margin-top:15px; padding:10px 20px; background:#2196F3; color:#fff; border:none; border-radius:8px; cursor:pointer; width:100%; }
+
+  .result { margin-top:20px; font-weight:bold; font-size:18px; }
+
+  .countdown { font-size:20px; color:#d32f2f; margin-top:10px; }
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+  <h2>توقع نتيجة المباراة</h2>
+
+
+
+  <div>
+
+    <label>الفريق الأول (الدار / ID)</label><br>
+
+    <input id="team1" placeholder="اكتب الاسم أو ID">
+
+  </div>
+
+
+
+  <div>
+
+    <label>الفريق الثاني (الضيف / ID)</label><br>
+
+    <input id="team2" placeholder="اكتب الاسم أو ID">
+
+  </div>
+
+
+
+  <button class="btn" onclick="startCountdown()">احسب ID الفريقين / توقع النتيجة</button>
+
+
+
+  <div class="countdown" id="countdown"></div>
+
+  <div class="result" id="res"></div>
+
+</div>
+
+
+
+<script>
+
+function generateScore(t1, t2) {
+
+  let base1 = (t1.length*3 + t1.charCodeAt(0)) % 5;
+
+  let base2 = (t2.length*3 + t2.charCodeAt(0)) % 5;
+
+  let score1 = base1 + Math.floor(Math.random()*2); 
+
+  let score2 = base2 + Math.floor(Math.random()*2);
+
+  return [score1, score2];
+
+}
+
+
+
+function startCountdown() {
+
+  let t1 = document.getElementById("team1").value || "فريق الدار";
+
+  let t2 = document.getElementById("team2").value || "الفريق الضيف";
+
+
+
+  document.getElementById("res").innerHTML = "";
+
+  let countdownEl = document.getElementById("countdown");
+
+  let time = 30;
+
+  countdownEl.innerHTML = `انتظر ${time} ثانية...`;
+
+
+
+  let interval = setInterval(() => {
+
+    time--;
+
+    if(time > 0){
+
+      countdownEl.innerHTML = `انتظر ${time} ثانية...`;
+
+    } else {
+
+      clearInterval(interval);
+
+      countdownEl.innerHTML = "";
+
+      let [score1, score2] = generateScore(t1, t2);
+
+      document.getElementById("res").innerHTML = `
+
+        النتيجة المتوقعة:<br>
+
+        ${t1} ${score1} : ${score2} ${t2}
+
+      `;
+
+    }
+
+  }, 1000);
+
+}
+
+</script>
+
+</body>
+
+</html>
+
